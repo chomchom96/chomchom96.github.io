@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프론트엔드 엔지니어 포트폴리오</title>
+<meta name="claude:search" content="노드 캔버스 편집기를 만드는 프론트엔드 강점 풀스택 엔지니어의 포트폴리오입니다. 성장, AI 활용, 실무 능력, FDE 경험 네 축을 다루고, 브라우저에서 직접 조작해 재현하는 작업 다섯 건(AI 에이전트 노드, 증권사 사내 AI 포털 구조와 폐쇄망 배포, Word 원본 서식 편집 엔진, 18자리 ID 정밀도 손실, 첫 토큰 지연 단축)을 담았습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="css/folio.css">
+<link rel="stylesheet" href="css/agent.css">
+</head>
+<body>
+<header class="desk"><div class="wrap bar">
+  <a class="brand" href="#top" data-me="name">조용운</a>
+  <span class="type">Frontend Engineer</span>
+  <nav id="links" aria-label="구역">
+    <a href="#work">작업</a>
+    <a class="opt" href="#growth">성장</a>
+    <a class="opt" href="#ai">AI 활용</a>
+    <a class="opt" href="#craft">실무</a>
+    <a class="opt" href="#field">FDE</a>
+    <a href="#contact">연락처</a>
+    <button id="theme" type="button" aria-label="화면 밝기 전환">다크</button>
+  </nav>
+  <nav id="pages" aria-label="작업 이동" hidden>
+    <a href="#work" class="indexlink">작업 목록</a>
+    <a id="prev" aria-label="이전 작업">←</a>
+    <a id="next" aria-label="다음 작업">→</a>
+  </nav>
+</div></header>
+
+<main id="home">
+<div class="wrap" id="top">
+
+  <section class="hero" aria-labelledby="say">
+    <div>
+      <h1 id="say"><span>화면 한 장에서</span> <span>증권사 출시까지, 1년.</span></h1>
+      <p class="lead">노드 캔버스 편집기를 만드는 프론트엔드 엔지니어입니다. 1년 동안 PR 449건을 머지했고, 교보증권 사내 AI 포털을 만들어 폐쇄망에 올렸습니다.</p>
+      <div class="group">
+        <a class="btn fill" href="#work">작업 보기</a>
+        <a class="btn" href="#contact">연락처</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="board intro" id="board" role="group" aria-label="끌어서 옮길 수 있는 노드 캔버스. 노드는 화살표 키로 옮기고 Enter로 해당 구역을 엽니다.">
+        <svg aria-hidden="true"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs><g id="wires"></g><g id="guides"></g></svg>
+        <a class="node root" data-id="root" href="#work"><b>1년의 작업</b><span>2025-12 ~ 2026-12</span></a>
+        <a class="node" data-id="growth" href="#growth"><b>성장</b><span>프론트 밖 PR 9% → 59%</span></a>
+        <a class="node" data-id="ai" href="#ai"><b>AI 활용</b><span>사람이 맡는 관문 3곳</span></a>
+        <a class="node" data-id="craft" href="#craft"><b>실무 능력</b><span>PR 566건 중 449건 머지</span></a>
+        <a class="node" data-id="field" href="#field"><b>FDE 경험</b><span>교보증권 AIDE 출시</span></a>
+        <a class="node end" data-id="contact" href="#contact"><b>연락처</b><span>다음 팀으로</span></a>
+      </div>
+      <div class="boardbar">
+        <button class="btn" id="undo" type="button" disabled>되돌리기</button>
+        <button class="btn" id="redo" type="button" disabled>다시 실행</button>
+        <button class="btn" id="tidy" type="button">가지런히</button>
+        <output id="boardstat" aria-live="polite">노드를 끌어 보세요</output>
+      </div>
+      <p class="stagenote">끌기, 정렬선, 되돌리기. 제품에서 맡았던 기능을 이 페이지용으로 새로 쓴 축소판입니다.</p>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="workTitle">
+    <div class="head">
+      <div><h2 id="workTitle">Selected <em>Work</em><sup>05</sup></h2>
+      <p>다섯 건 모두 지금 이 브라우저에서 직접 돌아갑니다.</p></div>
+      <div class="layout" role="group" aria-label="보기 방식"><button type="button" aria-label="갤러리" aria-pressed="true" title="갤러리"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h8v8H2zm12 0h8v8h-8zM2 14h8v8H2zm12 0h8v8h-8z"/></svg></button><button type="button" aria-label="목록" aria-pressed="false" title="목록"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div>
+    </div>
+    <div id="gallery"></div>
+  </section>
+
+  <section class="sec" id="growth" aria-labelledby="growthTitle">
+    <p class="kicker">성장</p>
+    <div class="grow">
+      <div>
+        <div class="bignum" aria-hidden="true">9<i>→</i>59<small>%</small></div>
+        <h2 id="growthTitle">이제 PR의 절반 이상은 화면 밖에서 올립니다.</h2>
+        <p class="note" style="margin-top:8px">프론트엔드 저장소 밖에 올린 PR의 비중</p>
+      </div>
+      <figure>
+        <div class="chart" role="img" aria-label="기간별 프론트엔드 밖 PR 비중. 2025년 12월부터 2026년 4월 9~12%, 5~6월 53~62%, 7~8월 50%대, 9~12월 59~64%.">
+          <div class="axis" style="bottom:66.67%"><span>50%</span></div>
+          <div class="axis" style="bottom:33.33%"><span>25%</span></div>
+          <div class="col" style="--lo:12%;--hi:16%" title="2025-12 ~ 2026-04: 9~12%"><div class="base"></div><div class="band"></div><div class="val">9~12%</div></div>
+          <div class="col" style="--lo:70.67%;--hi:82.67%" title="2026-05 ~ 06: 53~62%"><div class="base"></div><div class="band"></div><div class="val">53~62%</div></div>
+          <div class="col" style="--lo:66.67%;--hi:78.67%" title="2026-07 ~ 08: 50%대"><div class="base"></div><div class="band"></div><div class="val">50%대</div></div>
+          <div class="col" style="--lo:78.67%;--hi:85.33%" title="2026-09 ~ 12: 59~64%"><div class="base"></div><div class="band"></div><div class="val">59~64%</div></div>
+        </div>
+        <div class="chartx" aria-hidden="true"><span>25-12 ~ 26-04</span><span>05 ~ 06</span><span>07 ~ 08</span><span>09 ~ 12</span></div>
+      </figure>
+    </div>
+    <ol class="stages">
+      <li><time>2025-12 ~ 2026-04</time><b>프론트엔드 단독</b><p>노드 편집 화면, 배포 앱 설정 대시보드, 에이전트 채팅 패널, 문서 뷰어</p></li>
+      <li><time>2026-05 ~ 06</time><b>풀스택 전환</b><p>플로우 모드, OAuth 권한 범위 전환, 크레딧 체계, 협업 메모. 화면 PR 하나에서 여러 저장소 동시 변경으로</p></li>
+      <li><time>2026-07 ~ 08</time><b>운영 신뢰성</b><p>대용량 미리보기 메모리, 재실행 충돌의 멱등 처리, 저장소 간 계약 정리</p></li>
+      <li><time>2026-09 ~ 12</time><b>고객 운영</b><p>교보증권 AIDE, 제조사 온프레미스. 현장의 요구와 사고가 제품 변경으로</p></li>
+    </ol>
+    <p class="small">PR 건수 기준. 띠는 그 기간 값의 범위, 기둥 폭은 기간 길이.</p>
+  </section>
+
+  <section class="sec" id="ai" aria-labelledby="aiTitle">
+    <p class="kicker">AI 활용</p>
+    <h2 id="aiTitle">에이전트 넷이 쓰고, 사람이 승인하고, 머지는 사람만.</h2>
+    <ol class="pipe" aria-label="명세 한 장으로 네 저장소의 노드 코드를 만드는 파이프라인">
+      <li><span class="who">팀원</span><b>이슈 등록</b><p>노드 이름과 분류</p></li>
+      <li><span class="who">에이전트</span><b>명세 작성</b><p>요청을 명세 한 장으로</p></li>
+      <li class="gate"><span class="who">사람</span><b>명세 승인</b><p>관문 1</p></li>
+      <li><span class="who">에이전트 4개 병렬</span><b>코드 생성</b><p>화면, 실행 모듈, 워커, 카탈로그</p></li>
+      <li><span class="who">에이전트</span><b>브랜치와 PR</b><p>저장소별로 분리</p></li>
+      <li class="gate"><span class="who">사람</span><b>PR 검토</b><p>관문 2</p></li>
+      <li class="gate"><span class="who">사람만</span><b>머지</b><p>자동화 권한 밖</p></li>
+    </ol>
+    <div class="two">
+      <div>
+        <h3 class="subhead" style="margin-top:0">어디까지 맡길지는 세어서 정합니다</h3>
+        <ul class="counts">
+          <li><div class="units" style="--per:13" data-n="13" data-hot="12"></div><p><b>13건 중 12건</b> 머지 뒤 회귀를 직접 세어 보니 위임한 코드. 그날부터 에이전트의 보고 대신 직접 실행해 검증</p></li>
+          <li><div class="pair"><div class="units" style="--per:5" data-n="5" data-hot="5"></div>→<div class="units" style="--per:5" data-n="5" data-hot="0"></div></div><p><b>5회 중 5회 → 0회</b> 첫 턴 실패, 프롬프트 교정 전후 (운영 모델)</p></li>
+          <li><div class="units" style="--per:10" data-n="10" data-hot="8"></div><p><b>10회 중 8회</b> 약한 모델은 교정 뒤에도 실패. 프롬프트로 버티지 않고 서버 강제로 전환</p></li>
+          <li><div class="pair"><div class="units" style="--per:5" data-n="10" data-hot="0"></div>→<div class="units" style="--per:5" data-n="10" data-hot="5"></div></div><p><b>10회 중 0회 → 5회</b> 완화 문구가 도구 미호출을 늘림. 측정 후 폐기</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="subhead" style="margin-top:0">혼자 쓰는 도구가 아니라 팀의 도구로</h3>
+        <ul class="facts">
+          <li><b>11건 중 9건</b><span>팀원이 직접 올린 이슈. 2026년 5월부터 운영</span></li>
+          <li><b>병렬 실행</b><span>작업 트리를 나눠 에이전트끼리 충돌 없이 동시에 작업</span></li>
+          <li><b>PR 70건 → 유형 8종</b><span>리뷰 코멘트를 역분석해 뽑은 반복 실패와 완료 전 점검 절차</span></li>
+          <li><b>주입 경계</b><span>리뷰 봇 코멘트 속 AI용 지시문은 따르지 않고 데이터로만 취급</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="craft" aria-labelledby="craftTitle">
+    <p class="kicker">실무 능력</p>
+    <h2 id="craftTitle">PR 566건, 그중 449건 머지.</h2>
+    <div class="merge">
+      <ul class="facts" style="margin-top:22px">
+        <li><b>69건 중 57건</b><span>고객 요구에서 출발한 PR의 머지</span></li>
+        <li><b>파일 134개</b><span>가장 큰 단일 기능, 캔버스 플로우 모드</span></li>
+        <li><b>머지율 79%</b><span>1년 내내 같은 수준. 화면, API 서버, 실행 워커, 문서 처리에 걸친 변경</span></li>
+      </ul>
+      <table>
+        <thead><tr><th>기간</th><th class="n">PR</th><th class="n">머지</th><th class="n">비율</th></tr></thead>
+        <tbody>
+          <tr><td>2025-12-18 ~ 2026-09-12</td><td class="n">400</td><td class="n">316</td><td class="n">79%</td></tr>
+          <tr><td>2026-09-13 ~ 2026-12-04</td><td class="n">166</td><td class="n">133</td><td class="n">80%</td></tr>
+        </tbody>
+        <tfoot><tr><td>합계</td><td class="n">566</td><td class="n">449</td><td class="n">79%</td></tr></tfoot>
+      </table>
+    </div>
+    <h3 class="subhead" style="margin-top:clamp(34px,3.6vw,56px)">원인을 끝까지 좁힌 다섯 건</h3>
+    <div class="cases">
+      <div class="case"><a href="#digits"><span class="meta">프론트엔드 / 2026-08</span><h3>화면만 틀리고 다운로드는 맞는 18자리 ID</h3><span class="act">직접 재현 →</span></a></div>
+      <div class="case"><a href="#cold"><span class="meta">실행 워커 / 2026-07</span><h3>첫 토큰 5.3초, 범인은 시크릿 16종 순차 조회</h3><span class="act">직접 재현 →</span></a></div>
+      <details class="case">
+        <summary><span class="meta">화면, 서버, 워커 / 2026-06</span><h3>LLM 호출 한 번을 4단계 상태기계로</h3><span class="act sign"></span></summary>
+        <dl>
+          <dt>증상</dt><dd>분석, 통계, 코드 생성을 LLM 한 번에 맡겨 결과가 들쭉날쭉. 실패해도 어느 단계인지 알 수 없음</dd>
+          <dt>판단</dt><dd>프롬프트 품질이 아니라 단계 경계가 없는 구조의 문제</dd>
+          <dt>한 일</dt><dd>분석, 구성 설계, 코드 생성, 렌더 검증으로 분리. 단계마다 이벤트를 내보내 화면이 진행 상태를 표시. 문법 오류면 1회 재생성, 그래도 실패하면 첫 결과로 복귀</dd>
+          <dt>결과</dt><dd>세 저장소에 같은 주 배포. 생성 중에는 지금 어느 단계인지 화면에 보임</dd>
+        </dl>
+      </details>
+      <details class="case">
+        <summary><span class="meta">실행 노드, 데이터 형식 / 2026-08 ~ 09</span><h3>8자리 사번이 날짜로 바뀌어 저장된 사고</h3><span class="act sign"></span></summary>
+        <dl>
+          <dt>증상</dt><dd>연동 워크플로우에서 연월일처럼 생긴 8자리 사번이 저장을 거치며 날짜로 바뀜. 그 사번으로는 조회가 0건</dd>
+          <dt>좁힌 방법</dt><dd>의심 후보 네 곳(공용 라이브러리, 저장소 노드, 미리보기, 클라이언트)을 차례로 확인해 배제. 파이썬 실행 노드가 입력 표를 복원할 때 열 전체가 날짜로 읽히면 자료형을 바꾸는 것이 원인</dd>
+          <dt>복구</dt><dd>회신 단계에 날짜를 사번 문자열로 되돌리는 가드를 넣어 바로 차단. 근본 수정은 실행 노드 쪽에서 따로 진행</dd>
+          <dt>돌아보면</dt><dd>화면의 예시 데이터 폴백이 이 증상을 하루 가림. 그 뒤로 빈 결과는 빈 상태 그대로 표시</dd>
+        </dl>
+      </details>
+      <details class="case">
+        <summary><span class="meta">역공학, 건설 자재 제조사 PoC / 2026-08</span><h3>문서 없는 CAD 교환 파일 해독, 그리고 자기 결론 반증</h3><span class="act sign"></span></summary>
+        <dl>
+          <dt>조건</dt><dd>공개 규격 없는 텍스트 632줄. 정답 파일도, 포맷 문서도, 물어볼 전문가도 없음</dd>
+          <dt>첫 결론</dt><dd>직접 만든 파서로 엔티티 138개, 16.8×15m 평면 복원. 벽선은 근거 없이 중심선으로 단정</dd>
+          <dt>반증</dt><dd>고객 질문을 계기로 다시 감사. 중심선이라면 있어야 할 좌표 공유가 0건이고, 평행한 벽 쌍 49개 중 45개가 정확히 200mm 간격</dd>
+          <dt>결과</dt><dd>결론을 벽면선으로 바꾸고 파생 문서까지 소급 정정. 개구부 표현은 틈 23건 전부의 대응으로 확인</dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="field" aria-labelledby="fieldTitle">
+    <p class="kicker">FDE 경험</p>
+    <h2 id="fieldTitle">고객 현장에서 출시와 운영까지.</h2>
+    <div class="field">
+      <div class="launch">
+        <span class="mono">2026-12-01 출시</span>
+        <h3>교보증권 사내 AI 업무 포털 AIDE</h3>
+        <p>포털 화면과 관리 화면, 업무 앱 4종을 만들고 배포와 운영을 맡았습니다.</p>
+        <p class="stat"><b>55건 중 48건</b>이 고객의 요구에서 나와 공용 제품에 머지된 PR</p>
+        <ul>
+          <li><a href="https://www.industrynews.co.kr/news/articleView.html?idxno=90544" target="_blank" rel="noopener">출시 보도, 인더스트리뉴스 ↗</a></li>
+          <li><a href="https://www.kfenews.co.kr/news/articleView.html?idxno=669124" target="_blank" rel="noopener">출시 보도, 한국금융경제신문 ↗</a></li>
+        </ul>
+        <p class="mono" style="opacity:.7">담당 범위는 작업 기록 기준</p>
+        <a class="btn" href="#carry">포털 둘러보기</a>
+      </div>
+      <div>
+        <dl class="rows">
+          <div><dt>요구사항 정의</dt><dd>구두로 받은 요구를 신규, 확장, 재사용, 미결로 나눈 정의서로 정리</dd></div>
+          <div><dt>응답 분리</dt><dd>접수와 요약을 다른 워크플로우로 나눠 연동 응답 <b>1.010초 → 0.027초</b></dd></div>
+          <div><dt>고객별 설정</dt><dd>고객사 이름으로 분기하지 않고, 설정하지 않으면 기존 동작 그대로인 스위치로 분리</dd></div>
+          <div><dt>자동차 부품 제조사<small>온프레미스</small></dt><dd>사용할 외부 도구를 고객사별로 지정하는 설정 추가</dd></div>
+          <div><dt>제조 분야 고객사<small>온프레미스 공통</small></dt><dd>고객사 서버의 모델 연결을 환경변수 규칙으로 정리. 인터넷이 끊긴 환경에서만 나는 오류를 오프라인 컨테이너로 재현</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stack" aria-labelledby="stackTitle">
+    <h2 id="stackTitle">깊이 순으로 적은 기술.</h2>
+    <div class="tiers">
+      <div><h3>주력<small>설계를 결정하고 문제를 풀어 본 것</small></h3>
+        <ul><li>TypeScript, React 18</li><li>ReactFlow</li><li>Redux Toolkit, redux-saga</li><li>TanStack Query</li><li>Python, FastAPI</li><li>MongoDB</li><li>Celery</li><li>pytest</li><li>LangChain, LangGraph 스트리밍</li><li>멀티 프로바이더 LLM 라우팅</li><li>에이전트 도구와 시스템 프롬프트 조립</li><li>pandas, openpyxl 스트리밍 파싱</li><li>LibreOffice headless, WeasyPrint</li><li>Docker 기반 폐쇄망 검증</li></ul></div>
+      <div><h3>실무 경험<small>제품 코드에서 구현과 검증에 사용</small></h3>
+        <ul><li>CodeMirror 6</li><li>WebSocket 실시간 동기화</li><li>Redis</li><li>vLLM 자체 호스팅 모델 운용</li><li>Service Worker</li><li>모노레포 빌드체인 (turbo, vite, rollup)</li><li>JSON Schema 구조화 출력</li><li>S3, MinIO 파일 저장소</li></ul></div>
+      <div><h3>써 본 것<small>깊이는 지금부터</small></h3>
+        <ul><li>Kubernetes, GitHub Actions</li><li>RAG, 벡터 검색</li><li>MCP</li><li>d3, recharts</li><li>프론트엔드 테스트 (vitest)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-label="연락처">
+    <p class="say">화면이 복잡하고, 틀리면 원인이 여러 계층에 걸치는 제품을 찾습니다.</p>
+    <dl class="contact">
+      <div><dt>이름</dt><dd data-me="name">조용운</dd></div>
+      <div><dt>이메일</dt><dd data-me="email">cyy8071@gmail.com</dd></div>
+      <div><dt>GitHub</dt><dd data-me="github">github.com/chomchom96</dd></div>
+      <div><dt>현 소속</dt><dd data-me="company">AlgorithmLABS</dd></div>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>2026년 12월 19일 기준. 수치는 2026-12-05까지의 작업 기록과 저장소 조회값. 프레임워크 없이 HTML, CSS, JavaScript로 작성했고 AI 코딩 에이전트와 함께 만들었습니다.</p>
+    <a href="#top">위로 ↑</a>
+  </footer>
+</div>
+</main>
+
+<main id="project" tabindex="-1" hidden></main>
+
+<script src="js/core.js"></script>
+<script src="js/print-fixtures.js"></script>
+<script src="js/home.js"></script>
+<script src="js/studies.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
