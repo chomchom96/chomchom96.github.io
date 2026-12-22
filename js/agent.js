@@ -19,17 +19,17 @@
 
   /* ---------- 표지 그림 ---------- */
   function agentArt() {
-    const pill = (y, on) => `<rect x="548" y="${y}" width="190" height="46" rx="23" ${on ? 'fill="#d5ff2a"' : 'fill="none" stroke="#fff" stroke-width="2.4"'}/>
+    const pill = (y, on) => `<rect x="548" y="${y}" width="190" height="46" rx="23" ${on ? 'fill="#ffdd55"' : 'fill="none" stroke="#fff" stroke-width="2.4"'}/>
       <rect x="570" y="${y + 19}" width="${on ? 104 : 78}" height="8" rx="4" fill="${on ? '#0f3b2e' : '#ffffff'}"/>`;
-    const wire = (y, on) => `<path d="M356 215C440 215 452 ${y + 23} 548 ${y + 23}" fill="none" stroke="${on ? '#d5ff2a' : '#ffffff'}" stroke-width="${on ? 3 : 2}" ${on ? '' : 'stroke-dasharray="3 7"'}/>`;
+    const wire = (y, on) => `<path d="M356 215C440 215 452 ${y + 23} 548 ${y + 23}" fill="none" stroke="${on ? '#ffdd55' : '#ffffff'}" stroke-width="${on ? 3 : 2}" ${on ? '' : 'stroke-dasharray="3 7"'}/>`;
     return svg(1000, 430, `
       <g font-family="${MONO}" font-size="15" fill="#fff" letter-spacing="2"><text x="118" y="104">AGENT = LOOP + TOOLS</text><text x="882" y="344" text-anchor="end">RETRY 2 MAX</text></g>
       ${wire(122, false) + wire(192, true) + wire(262, false)}
       <rect x="118" y="160" width="238" height="110" rx="8" fill="#fff"/>
       <rect x="142" y="186" width="92" height="12" rx="6" fill="#0f3b2e"/><rect x="142" y="212" width="170" height="8" rx="4" fill="#0f3b2e" opacity=".45"/><rect x="142" y="232" width="128" height="8" rx="4" fill="#0f3b2e" opacity=".45"/>
-      <circle cx="356" cy="215" r="9" fill="#d5ff2a" stroke="#0f3b2e" stroke-width="3"/>
+      <circle cx="356" cy="215" r="9" fill="#ffdd55" stroke="#0f3b2e" stroke-width="3"/>
       ${pill(122, false) + pill(192, true) + pill(262, false)}
-      <path d="M738 215H806" stroke="#d5ff2a" stroke-width="3"/><path d="M795 205l12 10-12 10" fill="none" stroke="#d5ff2a" stroke-width="3"/>
+      <path d="M738 215H806" stroke="#ffdd55" stroke-width="3"/><path d="M795 205l12 10-12 10" fill="none" stroke="#ffdd55" stroke-width="3"/>
       <rect x="818" y="166" width="64" height="98" rx="7" fill="none" stroke="#fff" stroke-width="2.4"/>
       <path d="M834 196h32M834 215h32M834 234h20" stroke="#fff" stroke-width="3"/>`, 'slice');
   }
@@ -370,26 +370,23 @@
     reset();
   }
 
-  PF.works.unshift({
+  PF.works.splice(2, 0, {
     id: 'agent', c: 4, title: 'Agent Node', format: '에이전트 축소판', summary: '도구를 부르고, 노드를 만들고, 실패하면 스스로 고치는 AI 에이전트 노드', tags: ['TypeScript', 'LangGraph'],
-    cover: agentArt, render: agent, h1: '<span class="ag-h1">Agent <em>Node</em></span>', ground: '#0f3b2e', fg: '#fff', em: '#d5ff2a', main: '#0e7a5a', kind: 'AGENT RUNTIME', stamp: '2026-04 ~ 09',
-    intro: '요청을 눌러 보내 보세요. 에이전트가 도구를 부르고, 캔버스에 노드를 만들고, 실패한 노드를 스스로 고치는 과정을 예시 대화로 재현합니다.',
-    question: '모델이 도구를 부르며 일하는 과정을 화면은 어떻게 틀리지 않고 보여 줄까?',
-    desc: `<p>AI 에이전트 노드는 캔버스 위에서 사용자와 대화하며 문서 검색, 파이썬 실행, 노드 생성 같은 도구를 스스로 부릅니다. 2026년 4월에 채팅 패널의 구조를 다시 짜면서 맡기 시작했고, 9월까지 여섯 달 동안 화면과 서버, 실행 워커, 공용 라이브러리를 오가며 키웠습니다. 지금까지 한 일 중 가장 큰 작업입니다.</p>
-      <p>어려웠던 쪽은 기능을 더하는 일보다 조용히 틀리는 경우였습니다.</p>
+    cover: agentArt, render: agent, h1: '<span class="ag-h1">Agent <em>Node</em></span>', ground: '#0f3b2e', fg: '#fff', em: '#ffdd55', main: '#0e7a5a', kind: 'AGENT RUNTIME', stamp: '2026-04 ~ 09',
+    intro: '요청을 눌러 보세요. 도구 호출, 노드 생성, 실패 복구를 예시 대화로 재현합니다.',
+    question: '도구를 부르며 일하는 과정을 화면에 정확히 보여 주기',
+    desc: `<p>캔버스에서 대화하며 문서 검색, 파이썬 실행, 노드 생성 같은 도구를 스스로 부르는 노드입니다. 2026년 4월부터 여섯 달 동안 화면, 서버, 실행 워커를 오가며 작업했습니다. 가장 어려웠던 건 오류 없이 틀리는 경우였습니다.</p>
       <ul class="ticks"><li>요청은 성공했는데 답변이 사라짐</li><li>대화를 다시 열면 순서가 뒤엉킴</li><li>실패한 도구가 성공으로 표시됨</li></ul>`,
-    steps: ['모델 응답', '도구 호출', '이벤트 전송', '화면 반영', '기록 저장'],
+      steps: ['모델 응답', '도구 호출', '이벤트 전송', '화면 반영', '기록 저장'],
     logic: [
-      ["이벤트를 메시지로", "서버가 보내는 말 조각, 도구 시작, 도구 종료를 화면의 메시지 목록으로 바꾸는 함수를 직접 고쳤습니다."],
-      ["다시 열어도 같은 순서", "도구 사이에 한 말을 도구가 시작될 때마다 따로 저장합니다. 위에서 '수정 전'을 누르면 고치기 전 모습이 나옵니다."],
-      ["자동 복구", "만든 노드가 실패하면 원인을 조회하고 파라미터를 고쳐 다시 실행합니다. 잘못된 복구는 실패를 키우기 때문에 횟수와 허용 범위를 먼저 정했습니다."],
-      ["도구 내역", "넘긴 값과 받은 값을 함께 보여 주고, 내부 식별자는 가립니다."],
-    ],
+        ["이벤트를 메시지로", "서버가 보내는 텍스트 조각과 도구 시작, 종료를 메시지 목록으로 바꾸는 함수를 고쳤습니다."],
+        ["다시 열어도 같은 순서", "도구 사이에 한 말을 도구가 시작될 때마다 저장합니다. '수정 전'을 누르면 고치기 전 모습이 나옵니다."],
+        ["자동 복구", "노드가 실패하면 원인을 조회하고 파라미터를 고쳐 다시 실행합니다. 횟수와 허용 범위를 먼저 정했습니다."],
+      ],
     proof: [
-      ["화면", "흐름을 알 수 있게 축소해 새로 그렸고 제품 코드를 옮긴 것이 아닙니다. 화면 구성과 이름도 실제와 다릅니다."],
-      ["대화와 자료", "대화, 도구 결과, 표, 계약서는 미리 정한 예시이며 실제 모델을 호출하지 않습니다."],
-      ["수치", "결과 칸의 네 항목은 작업 기록 기준입니다."],
-      ["돌아보면", "뼈대는 기존 프레임워크였고, 맡은 일은 그 위에서 깨지는 곳을 메우고 넓히는 쪽이었습니다. 동시에 부른 도구를 이름으로만 짝짓는 구조는 원인과 고칠 순서까지 정리했고, 수정은 다음 과제로 남아 있습니다."],
-    ],
+        ["화면", "축소해 새로 그렸고, 대화와 자료는 미리 정한 예시입니다. 실제 모델을 호출하지 않습니다."],
+        ["수치", "작업 기록 기준입니다."],
+        ["돌아보면", "뼈대는 기존 프레임워크였고, 맡은 일은 그 위에서 깨지는 곳을 고치고 기능을 넓히는 것이었습니다. 동시에 부른 도구를 이름으로만 짝짓는 구조는 다음 과제로 남아 있습니다."],
+      ],
   });
 })();

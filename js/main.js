@@ -31,7 +31,7 @@
     panel.hidden = $('#pages').hidden = i < 0;
     home.hidden = $('#links').hidden = i >= 0;
     if (i < 0) {
-      document.title = '프론트엔드 엔지니어 포트폴리오';
+      document.title = '조용운 포트폴리오 | 고객 현장까지 가는 프로덕트 엔지니어';
       if (from >= 0) {
         if (PF.remeasureBoard) PF.remeasureBoard();
         const tile = all('.tile')[lastTile];
@@ -48,7 +48,7 @@
       return;
     }
     const w = works[i], n = works.length;
-    document.title = `${w.title} | 포트폴리오`;
+    document.title = `${w.title} | 조용운 포트폴리오`;
     $('#prev').href = '#' + works[(i + n - 1) % n].id;
     $('#next').href = '#' + works[(i + 1) % n].id;
     w.render(w);

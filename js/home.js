@@ -17,7 +17,7 @@
   function initGallery() {
     const gallery = $('#gallery');
     gallery.innerHTML = PF.works.map(w =>
-      `<a href="#${w.id}" class="tile" aria-label="${w.title}. ${w.summary}"><div class="cover c${w.c}">${w.cover()}</div>` +
+      `<a href="#${w.id}" class="tile" aria-label="${w.title}. ${w.summary}"><div class="cover"><img src="img/cover-${w.id}.png" alt="" loading="lazy" decoding="async"></div>` +
       `<div class="desc"><div><h3>${w.title}</h3><p>${w.summary}</p></div>` +
       `<div class="tags">${w.tags.map(t => `<span>${t}</span>`).join('')}</div>${PF.arrow}</div></a>`).join('');
     const buttons = all('.layout button');
@@ -33,20 +33,21 @@
     const nodes = all('.node', board);
     const el = Object.fromEntries(nodes.map(n => [n.dataset.id, n]));
     const ids = Object.keys(el);
-    const mids = ['growth', 'ai', 'craft', 'field'];
+    const mids = ['field', 'craft', 'ai', 'growth'];
     const edges = [...mids.map(m => ['root', m]), ...mids.map(m => [m, 'contact'])];
     const PAD = 14, SNAP = 6;
     // 위치는 남는 공간에 대한 비율로 저장한다. 화면 크기가 바뀌어도 배치가 유지된다.
     const layouts = {
       wide: {
         dir: 'h', nw: 172, nh: 62,
-        pos: { root: [0, .5], growth: [.44, .02], ai: [.57, .34], craft: [.44, .66], field: [.57, .98], contact: [1, .5] },
-        tidy: { growth: [.5, .02], ai: [.5, .34], craft: [.5, .66], field: [.5, .98] },
+        pos: { root: [0, .5], field: [.44, .02], craft: [.57, .34], ai: [.44, .66], growth: [.57, .98], contact: [1, .5] },
+        tidy: { field: [.5, .02], craft: [.5, .34], ai: [.5, .66], growth: [.5, .98] },
       },
       tall: {
+        // 좁은 화면은 두 열 사이에 선이 지나갈 통로를 남긴다. 노드 폭은 measure에서 보드 폭에 맞춘다.
         dir: 'v', nw: 150, nh: 58,
-        pos: { root: [.5, 0], growth: [0, .3], ai: [1, .37], craft: [0, .63], field: [1, .7], contact: [.5, 1] },
-        tidy: { growth: [0, .3], ai: [1, .3], craft: [0, .66], field: [1, .66] },
+        pos: { root: [.5, 0], field: [0, .27], craft: [1, .36], ai: [0, .62], growth: [1, .71], contact: [.5, 1] },
+        tidy: { field: [0, .27], craft: [1, .27], ai: [0, .68], growth: [1, .68] },
       },
     };
     let mode, L, bw = 0, bh = 0, pos = {}, view = null, anim = 0, animEnd = 0;
@@ -58,8 +59,13 @@
     const settle = () => { cancelAnimationFrame(anim); clearTimeout(animEnd); view = null; };
     const copy = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.slice()]));
 
-    wires.innerHTML = edges.map(() => '<path class="wire" marker-end="url(#tip)"/>').join('');
-    const paths = all('path', wires);
+    // 화살촉은 마커 대신 선의 끝점에 직접 그린다. 마커는 브라우저마다 선과 따로 놀았다.
+    wires.innerHTML = edges.map(() => '<path class="wire"/><path class="wire tip"/>').join('');
+    const paths = all('path.wire:not(.tip)', wires), tips = all('path.tip', wires);
+    const tip = (x, y, ux, uy) => {
+      const bx = x - ux * 8, by = y - uy * 8;
+      return `M${bx - uy * 4.5} ${by + ux * 4.5}L${x} ${y}L${bx + uy * 4.5} ${by - ux * 4.5}`;
+    };
 
     function place(id) {
       const [x, y] = px(id);
@@ -69,14 +75,25 @@
     function drawWires() {
       edges.forEach(([a, b], i) => {
         const [ax, ay] = px(a), [bx, by] = px(b);
-        let d;
+        let d, t;
         if (L.dir === 'h') {
-          const sx = ax + L.nw, sy = ay + L.nh / 2, tx = bx - 3, ty = by + L.nh / 2, k = Math.max(36, Math.abs(tx - sx) / 2);
+          const sx = ax + L.nw, sy = ay + L.nh / 2, tx = bx - 1, ty = by + L.nh / 2, k = Math.max(36, Math.abs(tx - sx) / 2);
           d = `M${sx} ${sy}C${sx + k} ${sy} ${tx - k} ${ty} ${tx} ${ty}`;
+          t = tip(tx, ty, 1, 0);
+        } else if (a === 'root') {
+          // 위에서 통로를 따라 내려와 노드의 안쪽 옆면으로 들어간다.
+          const sx = ax + L.nw / 2, sy = ay + L.nh, left = bx + L.nw / 2 < sx;
+          const tx = left ? bx + L.nw + 1 : bx - 1, ty = by + L.nh * .32;
+          d = `M${sx} ${sy}C${sx} ${ty} ${sx} ${ty} ${tx} ${ty}`;
+          t = tip(tx, ty, left ? -1 : 1, 0);
         } else {
-          const sx = ax + L.nw / 2, sy = ay + L.nh, tx = bx + L.nw / 2, ty = by - 3, k = Math.max(26, Math.abs(ty - sy) / 2);
-          d = `M${sx} ${sy}C${sx} ${sy + k} ${tx} ${ty - k} ${tx} ${ty}`;
+          // 노드의 안쪽 옆면에서 나와 통로를 따라 아래 노드로 내려간다.
+          const tx = bx + L.nw / 2, ty = by - 1, left = ax + L.nw / 2 < tx;
+          const sx = left ? ax + L.nw : ax, sy = ay + L.nh * .72;
+          d = `M${sx} ${sy}C${tx} ${sy} ${tx} ${sy} ${tx} ${ty}`;
+          t = tip(tx, ty, 0, 1);
         }
+        tips[i].setAttribute('d', t);
         paths[i].setAttribute('d', d);
       });
     }
@@ -95,7 +112,8 @@
       const next = bw < 560 ? 'tall' : 'wide';
       if (next !== mode) {
         settle();
-        mode = next; L = layouts[mode];
+        mode = next; L = { ...layouts[mode] };
+        if (mode === 'tall') L.nw = Math.round(clamp((bw - PAD * 2 - 34) / 2, 104, 150));
         board.style.setProperty('--nw', L.nw + 'px');
         board.style.setProperty('--nh', L.nh + 'px');
         pos = copy(L.pos);
@@ -105,7 +123,7 @@
       render();
     }
 
-    // 기록: 끌기 한 번, 키보드 연속 이동, 가지런히(노드 4개)를 각각 내역 1건으로 쌓는다.
+    // 기록: 끌기 한 번, 키보드 연속 이동, 정렬(노드 4개)를 각각 내역 1건으로 쌓는다.
     function commit(label, before, key) {
       const after = {};
       let changed = false;
@@ -165,7 +183,7 @@
       const keep = copy(pos);
       Object.assign(keep, copy(target));
       apply(keep);
-      commit('가지런히', before);
+      commit('정렬', before);
       say(`노드 4개 이동을 내역 1건으로 기록. ${tally()}`);
     };
 
@@ -265,7 +283,6 @@
 
     new ResizeObserver(measure).observe(board);
     measure();
-    paths.forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength() || 300)));
     setTimeout(() => board.classList.remove('intro'), 1500);
     PF.remeasureBoard = measure;
   }

@@ -20,7 +20,7 @@
       ${[['me', 58], ['me', 128], ['me', 198], ['me', 268], ['des', 338]].map(([k, y]) => tile(800, y, 150, 56, k)).join('')}
       <path d="M750 156H800M750 226H800" stroke="#fff" stroke-width="2"/>
       <g font-family="${MONO}" font-size="15" fill="#fff" letter-spacing="2"><text x="150" y="42">PORTAL = 1 NODE</text><text x="950" y="437" text-anchor="end">26 / 31</text></g>
-      ${seq(31, i => `<rect x="${150 + i * 19.4}" y="424" width="13" height="13" rx="2" ${i < 26 ? 'fill="#d5ff2a"' : 'fill="none" stroke="#d5ff2a" stroke-width="1.6"'}/>`)}`, 'slice');
+      ${seq(31, i => `<rect x="${150 + i * 19.4}" y="424" width="13" height="13" rx="2" ${i < 26 ? 'fill="#ffdd55"' : 'fill="none" stroke="#ffdd55" stroke-width="1.6"'}/>`)}`, 'slice');
   }
   function poster(i, detail = false) {
     const title = PF.docs[i].title;
@@ -42,7 +42,7 @@
     return svg(1000, 430, `
       <g font-family="${MONO}" font-weight="700" font-size="172" text-anchor="end" textLength="1830">
         ${seq(4, n => `<text x="${952 - (3 - n) * 12}" y="${190 - (3 - n) * 10}" fill="none" stroke="#c4d0ff" stroke-width="1.3" opacity="${.28 + n * .24}">120363298471650238</text>`)}
-        <rect x="744" y="232" width="212" height="158" rx="4" fill="#d5ff2a"/>
+        <rect x="744" y="232" width="212" height="158" rx="4" fill="#ffdd55"/>
         ${row(366, '<tspan fill="#14217b">40</tspan>', 'fill="#fff"')}
       </g>
       <g font-family="${MONO}" font-size="16" fill="#fff" letter-spacing="1.5"><text x="48" y="44">JSON.PARSE</text><text x="952" y="44" text-anchor="end">FLOAT64</text></g>`, 'slice');
@@ -51,7 +51,7 @@
     const x0 = 90, W = 820, sw = W / 16, pw = W * 0.395 / 2.08;
     return svg(1000, 430, `
       ${seq(16, i => `<rect x="${x0 + i * sw}" y="${66 + i * 9}" width="${sw - 3}" height="6" rx="2" fill="#8cafff"/>`)}
-      ${seq(16, i => `<rect x="${x0}" y="${246 + i * 9}" width="${pw}" height="6" rx="2" fill="#d5ff2a"/>`)}
+      ${seq(16, i => `<rect x="${x0}" y="${246 + i * 9}" width="${pw}" height="6" rx="2" fill="#ffdd55"/>`)}
       <path d="M${x0} 50V398M${x0 + W} 50V398" stroke="#ffffff55" stroke-dasharray="3 5"/>
       <g font-family="${MONO}" font-size="15" fill="#fff" letter-spacing="1.5"><text x="${x0 + 12}" y="228">SEQUENTIAL 2.08s</text><text x="${x0 + pw + 14}" y="320">PARALLEL 0.395s</text><text x="${x0 + W - 10}" y="392" text-anchor="end">16 SECRETS</text></g>`, 'slice');
   }
@@ -82,11 +82,11 @@
   /* ---------- 1. Carry-In ---------- */
   const OWN = { me: '직접 만든 부분', other: '다른 팀의 앱', des: '디자이너' };
   const parts = {
-    shell: ['포털 셸', '샌드박스 노드 1개', 'me', '화면 전체가 캔버스의 샌드박스 노드 하나에 들어가는 바닐라 웹 앱입니다. 기능 파트를 6개에서 47개로 키웠고, 조립 스크립트가 문법 검사를 거쳐 한 파일로 합칩니다.'],
-    head: ['머리줄, 로그인', '공용 셸', 'me', '모든 앱이 복사해 싣는 공용 셸의 일부입니다. 시작할 때 사용자에 묶인 세션을 받아 와서, 앱을 옮겨 다녀도 대화가 이어집니다.'],
-    menu: ['좌측 메뉴', '공용 셸 애드온', 'me', '다른 팀 앱을 고치지 않고 메뉴를 넣는 방법입니다. 포털이 메뉴 목록을 게시하고 셸이 읽어 그립니다. 현장 화면 31개 중 26개에 넣었고 실패는 0건입니다.'],
+    shell: ['포털 셸', '샌드박스 노드 1개', 'me', '화면 전체가 캔버스의 샌드박스 노드 하나에 들어가는 바닐라 웹 앱입니다. 기능 파트를 6개에서 47개로 늘렸고, 조립 스크립트가 문법 검사를 거쳐 한 파일로 합칩니다.'],
+    head: ['헤더, 로그인', '공용 셸', 'me', '모든 앱이 복사해 싣는 공용 셸의 일부입니다. 시작할 때 사용자에 묶인 세션을 받아 와서, 앱을 옮겨 다녀도 대화가 이어집니다.'],
+    menu: ['왼쪽 메뉴', '공용 셸 애드온', 'me', '다른 팀 앱을 고치지 않고 메뉴를 넣는 방법입니다. 포털이 메뉴 목록을 게시하고 셸이 읽어 그립니다. 현장 화면 31개 중 26개에 넣었습니다.'],
     admin: ['관리 화면', '8개 영역', 'me', '사용 현황, 권한, 사용자, 공지, 안내서, 피드백, 채팅 지침, 대화 내역을 다루는 화면입니다.'],
-    mail: ['메일 요약', '업무 앱', 'me', '요약에 원문에 없는 단어가 섞이는 원인을 글자 인코딩 문제로 좁혔습니다. 읽지 못한 글자가 조용히 지워지고 모델이 그 빈칸을 메우고 있었습니다.'],
+    mail: ['메일 요약', '업무 앱', 'me', '요약에 원문에 없는 단어가 섞이는 원인을 글자 인코딩 문제로 좁혔습니다. 읽지 못한 글자가 경고 없이 지워지고 모델이 그 빈칸을 메우고 있었습니다.'],
     dart: ['공시 요약', '업무 앱', 'me', '조회용 워크플로우 3개와 분석 워크플로우로 구성했습니다. 목록이 검색 조건을 무시하던 원인은 현장 화면과 직접 호출 결과를 대조해 찾았습니다.'],
     doc: ['문서 비교', '업무 앱', 'me', '문서를 비교하고 초안을 쓰는 에이전트 앱입니다. 캔버스 워크플로우로 직접 구성했습니다.'],
     chat: ['홈 채팅', '업무 앱', 'me', '전체, 부서, 개인 단위 지침을 조합해 사용자마다 다르게 적용하는 포털 홈의 채팅입니다.'],
@@ -96,7 +96,7 @@
     perm: ['권한 확인 API', '워크플로우', 'me', '앱이 열릴 때 권한을 묻는 API입니다. 부서 단위 부여와 회수 뒤 재확인까지 포털과 API에 반영했습니다.'],
     usage: ['사용 현황 집계', '워크플로우', 'me', '앱은 한 줄 호출로 기록을 남기고, 집계는 새벽에 접어 정리합니다. 10만 행을 덮어쓰다 워커가 메모리 초과로 죽는 것을 보고 하루치 원본과 새벽 접기로 나눴습니다.'],
     addr: ['주소 설정', '데이터셋', 'me', '폐쇄망에 반입할 기회가 제한돼 있어서, 포털을 다시 게시하지 않고도 연결 주소를 바꿀 수 있게 설정을 데이터셋으로 뺐습니다.'],
-    figma: ['Figma 시안', '디자이너', 'des', '시안은 디자이너의 몫입니다. 구현한 화면을 편집 가능한 Figma 레이어로 재현해 돌려줘서, 시안과 실제 화면이 어긋나지 않게 했습니다.'],
+    figma: ['Figma 시안', '디자이너', 'des', '시안은 디자이너가 만들었습니다. 구현한 화면을 편집 가능한 Figma 레이어로 재현해 돌려줘서, 시안과 실제 화면이 어긋나지 않게 했습니다.'],
   };
   // 포털 축소판에 쓰는 예시 데이터. 사람, 부서, 문서, 수치는 모두 지어낸 것이다.
   const MENU = [['law', '사내 문서 검색', 'rule'], ['mail', '메일 요약', 'mail'], ['docs', '문서 비교', 'doc'], ['dart', '공시 요약', 'dart'], ['draft', '초안 작성', 'draft'], ['product', '서식 검토', 'kid']];
@@ -157,7 +157,7 @@
     }
     function drawNav(fresh) {
       const me = VIEWERS[v], item = ([k, name]) => `<button type="button" data-go="${k}"${view === k ? ' aria-current="page"' : ''}${k === fresh ? ' class="fresh"' : ''}>${name}</button>`;
-      $('#m-nav').innerHTML = menuOf(me).map(item).join('') + (me.admin ? `<div class="m-grp">관리</div>${ADMIN.map(item).join('')}` : '');
+      $('#m-nav').innerHTML = `<div class="m-grp first">업무</div>${menuOf(me).map(item).join('')}` + (me.admin ? `<div class="m-adm"><div class="m-grp">관리</div>${ADMIN.map(item).join('')}</div>` : '');
       $('#m-user').innerHTML = `<b>${me.name}</b> ${me.dept}`;
     }
     function drawOwners() {
@@ -208,7 +208,7 @@
       docs: () => `<div class="m-docs"><div class="m-sub">첨부 2개: 업무 기준 개정 전, 개정 후</div>
         <div class="m-seg" role="group" aria-label="바로 쓰기">${DOCOUT.map(([name], k) => `<button type="button" data-doc="${k}" aria-pressed="${docOut === k}">${name}</button>`).join('')}</div>
         <div class="m-out" aria-live="polite">${docOut < 0 ? '<p class="m-empty">위에서 바로 쓰기를 누르면 개정 전후 문서를 비교한 결과가 나옵니다.</p>' : `<div class="m-result">${DOCOUT[docOut][1]}</div>`}</div></div>`,
-      other: () => `<div class="m-other"><b>다른 팀이 만든 앱입니다</b><p>남의 화면이라 여기에는 싣지 않았습니다. 이 앱 안에서 직접 만든 것은 머리줄과 좌측 메뉴, 사용 기록을 포털과 잇는 공용 셸입니다.</p></div>`,
+      other: () => `<div class="m-other"><b>다른 팀이 만든 앱입니다</b><p>남의 화면이라 여기에는 싣지 않았습니다. 이 앱 안에서 직접 만든 것은 헤더과 왼쪽 메뉴, 사용 기록을 포털과 잇는 공용 셸입니다.</p></div>`,
       dash: () => `<div class="m-dash"><div class="m-bar"><div class="m-sub">사용 현황</div><div class="m-seg" role="group" aria-label="기간">${['7일', '30일'].map((s, k) => `<button type="button" data-days="${k}" aria-pressed="${days === k}">${s}</button>`).join('')}</div></div>
         <dl class="m-nums"><div><dt>오늘 사용자</dt><dd>52명</dd></div><div><dt>7일 활성 사용자</dt><dd>118명</dd></div><div><dt>호출 실패율</dt><dd>0.8%</dd></div><div><dt>연동 상태</dt><dd>정상</dd></div></dl>
         <div class="m-charts"><figure><figcaption>일별 활성 사용자</figcaption>${line(SERIES[days], 300, 96)}</figure>
@@ -406,7 +406,7 @@
     });
     return hits;
   }
-  // 글자만 교체: 겹치는 첫 조각에 새 말을 넣고, 뒤 조각에서는 겹친 글자만 뺀다.
+  // 글자만 교체: 겹치는 첫 조각에 새 단어을 넣고, 뒤 조각에서는 겹친 글자만 뺀다.
   function swapText(xml, word, next) {
     const paras = scan(xml), hits = locate(paras, word), writes = [], fresh = [];
     paras.forEach((p, pi) => {
@@ -484,9 +484,9 @@
     $('#visual').innerHTML = `<div class="press">
         <div class="editor">
           <form class="edit" id="edit" novalidate>
-            <div class="f"><label for="find">찾을 말</label><input id="find" value="여름" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>
+            <div class="f"><label for="find">찾을 단어</label><input id="find" value="여름" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>
             <span class="to" aria-hidden="true">→</span>
-            <div class="f"><label for="put">바꿀 말</label><input id="put" placeholder="예: 가을" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="edithelp"></div>
+            <div class="f"><label for="put">바꿀 단어</label><input id="put" placeholder="예: 가을" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="edithelp"></div>
             <span class="quick">바로 넣기${QUICK.map(q => `<button type="button" data-q="${q}">${q}</button>`).join('')}</span>
             <p class="line" id="edithelp" role="status"></p>
           </form>
@@ -559,7 +559,7 @@
       const row = (name, a, b) => `<tr><td>${name}</td><td class="n">${a}</td><td class="n">${a === b ? b : `<span class="chg${lost ? ' bad' : ''}">${b}</span>`}</td></tr>`;
       box.innerHTML = `<p class="lead2">${!changed ? '원본과 같은 파일' : lost ? '글자는 맞지만 서식과 표가 사라짐' : changed === 1 ? '본문 XML 한 개만 변경' : `${changed}개 항목 변경`}</p>
         <div class="zip${animate ? ' check' : ''}" role="img" aria-label="ZIP 항목 ${rows.length}개 중 ${kept}개가 원본과 같음">${rows.map((r, k) => `<i class="${r.same ? '' : 'diff'}" style="--n:${k}" title="${esc(r.name)}"></i>`).join('')}</div>
-        <p class="fine">${changed ? `고친 문서를 이 브라우저에서 다시 묶어 ${num(size)}바이트짜리 DOCX를 만들고, 그 파일을 다시 풀어 원본과 비교했습니다. ZIP 항목 <b>${rows.length}개 중 ${kept}개</b>가 바이트 단위로 같습니다.` : '말을 바꾸면 고친 문서를 다시 묶고, 그 파일을 풀어 원본과 바이트 단위로 비교합니다.'}</p>
+        <p class="fine">${changed ? `고친 문서를 이 브라우저에서 다시 묶어 ${num(size)}바이트짜리 DOCX를 만들고, 그 파일을 다시 풀어 원본과 비교했습니다. ZIP 항목 <b>${rows.length}개 중 ${kept}개</b>가 바이트 단위로 같습니다.` : '단어를 바꾸면 고친 문서를 다시 묶고, 그 파일을 풀어 원본과 바이트 단위로 비교합니다.'}</p>
         <table class="runs"><thead><tr><th>원본과 비교</th><th class="n">원본</th><th class="n">지금</th></tr></thead><tbody>
           ${row('표', baseInfo.tables + '개', info.tables + '개')}
           ${row('서식 있는 조각', baseInfo.styled + '개', info.styled + '개')}
@@ -614,14 +614,14 @@
       steps(active ? 3 : -1);
       $('#status').textContent = !active ? '원본 그대로' : lost ? `${shown}　/　서식과 표를 잃었습니다` : `${shown}　/　서식과 표는 그대로`;
       let msg, bad = false;
-      if (!word) msg = '찾을 말을 입력하세요.';
+      if (!word) msg = '찾을 단어을 입력하세요.';
       else if (!hits.length) { msg = `원본 문서에는 '${word}'${coda(word) ? '이라는' : '라는'} 말이 없습니다.`; bad = true; }
-      else if (word === next) msg = '찾을 말과 바꿀 말이 같습니다.';
+      else if (word === next) msg = '찾을 단어과 바꿀 단어이 같습니다.';
       else {
         const h = hits[0], span = h.runs.length, at = `${baseInfo.paras[h.p].where}${hits.length > 1 ? ` 등 ${hits.length}곳` : ''}`;
-        msg = !next ? `${at}에 있고, 조각 ${span}개에 ${span > 1 ? '걸쳐' : '들어'} 있습니다. 바꿀 말을 치면 바로 바뀝니다.`
-          : mode ? `${at}의 말을 바꾸면서 문서를 통째로 새로 썼습니다.`
-            : span > 1 ? `${at}에서 바꿨습니다. 새 말은 첫 조각에 넣고, 걸쳐 있던 뒤 조각은 비웠습니다.` : `${at}에서 조각 안의 글자만 바꿨습니다.`;
+        msg = !next ? `${at}에 있고, 조각 ${span}개에 ${span > 1 ? '걸쳐' : '들어'} 있습니다. 바꿀 단어을 치면 바로 바뀝니다.`
+          : mode ? `${at}의 단어를 바꾸면서 문서를 통째로 새로 썼습니다.`
+            : span > 1 ? `${at}에서 바꿨습니다. 새 단어은 첫 조각에 넣고, 걸쳐 있던 뒤 조각은 비웠습니다.` : `${at}에서 조각 안의 글자만 바꿨습니다.`;
       }
       help.textContent = msg;
       help.classList.toggle('bad', bad);
@@ -805,7 +805,7 @@
     const bars = (c, at, wd) => `<div class="bars" style="--c:${c}">${seq(N, k => `<i><b style="--at:${at(k)}%;--w:${wd}%;background:${c}"></b></i>`)}</div>`;
     $('#visual').innerHTML = `<div class="race">
       <div class="lane"><div class="spread"><span class="name">하나씩 차례로 조회 (수정 전)</span><output id="t0"></output></div>${bars('#8cafff', k => k * 100 / N, 100 / N)}</div>
-      <div class="lane"><div class="spread"><span class="name">한꺼번에 병렬로 조회 (수정 후)</span><output id="t1"></output></div>${bars('#d5ff2a', () => 0, PAR / SEQ * 100)}
+      <div class="lane"><div class="spread"><span class="name">한꺼번에 병렬로 조회 (수정 후)</span><output id="t1"></output></div>${bars('#ffdd55', () => 0, PAR / SEQ * 100)}
       <div class="scale" aria-hidden="true"><span>0</span><span>0.5초</span><span>1.0초</span><span>1.5초</span><span>2.08초</span></div></div></div>`;
     const lanes = all('.lane'), b0 = all('b', lanes[0]), b1 = all('b', lanes[1]), speedBtn = all('.tools [role=group] .btn');
     let speed = 1, raf = 0;
@@ -863,81 +863,73 @@
     {
       id: 'carry', c: 0, title: 'Carry-In', summary: '고칠 수 없는 남의 앱까지 한 화면으로 묶은 증권사 사내 AI 포털', tags: ['Vanilla JS', '폐쇄망'],
       cover: portalArt, render: carry, h1: 'Carry-<em>In</em>', ground: '#25243e', fg: '#fff', main: '#2146f6', kind: 'FIELD DEPLOYMENT', stamp: '2026-09 ~ 12',
-      intro: '메뉴를 눌러 포털을 둘러보세요. 권한 관리에서 권한을 바꾸면 왼쪽 메뉴가 바로 따라 바뀝니다.',
-      question: '남의 앱은 고칠 수 없는데, 한 화면처럼 보여야 한다면?',
-      desc: '<p>한 증권사의 사내 AI 포털을 만든 작업입니다. 여러 팀의 업무 앱을 한 화면에 묶어야 했는데, 가운데 칸에 뜨는 앱 셋은 다른 팀 것이라 코드를 고칠 수 없었고, 배포는 정해진 절차로 폐쇄망에 반입하는 길뿐이었습니다.</p>',
+      intro: '메뉴를 눌러 보세요. 권한을 바꾸면 왼쪽 메뉴가 따라 바뀝니다.',
+      question: '고칠 수 없는 다른 팀 앱을 한 화면으로 묶기',
+      desc: '<p>여러 팀의 업무 앱을 한 화면에 묶은 증권사 사내 AI 포털입니다. 가운데 칸의 앱 셋은 다른 팀 것이라 고칠 수 없었고, 배포는 폐쇄망 반입뿐이었습니다.</p>',
       steps: ['공용 셸 복사', '메뉴 목록 게시', '사용 기록 한 줄', '파트 단위 반입'],
       logic: [
-        ["공용 셸", "머리줄, 로그인 이어받기, 좌측 메뉴, 사용 기록을 작은 셸로 떼어 내 앱마다 싣게 했습니다."],
-        ["파트 단위 묶음", "포털 본체를 기능 파트로 나누고, 한 소스에서 전체 묶음과 부분 교체 묶음, 독립 앱을 따로 뽑았습니다."],
-        ["작게 나눈 이유", "반입 기회가 적을수록 교체 단위가 작아야 했습니다."],
+        ["공용 셸", "헤더, 로그인, 왼쪽 메뉴, 사용 기록을 작은 셸로 떼어 앱마다 실었습니다."],
+        ["파트 단위 묶음", "한 소스에서 전체 묶음, 부분 교체 묶음, 독립 앱을 따로 뽑습니다. 반입 기회가 적어서 교체 단위를 작게 잡았습니다."],
       ],
       proof: [
-        ["화면", "포털의 구조와 흐름을 알 수 있게 축소해 새로 그렸고 제품 코드를 옮긴 것이 아닙니다."],
-        ["예시 데이터", "색과 문구 일부, 사람 이름과 부서, 문서, 수치는 실제와 다릅니다."],
+        ["화면", "구조를 알 수 있게 축소해 새로 그렸고, 이름과 수치는 실제와 다릅니다."],
         ["담당 범위", "작업 기록 기준입니다."],
-        ["돌아보면", "포털 코드는 반입 일정에 맞춰 작업 폴더에서 자랐습니다. 다음 순서는 저장소 편입과 회귀 시험의 CI 연결입니다."],
-      ],
-    },
-    {
-      id: 'digits', c: 2, title: 'Lost Digits', summary: '화면에서만 끝자리가 바뀌던 18자리 ID', tags: ['TypeScript', 'JSON'],
-      cover: digitsArt, render: digits, h1: 'Lost <em>Digits</em>', ground: '#2144f7', fg: '#fff', main: '#2146f6', kind: 'DATA GRID', stamp: '2026-08 ~ 09',
-      intro: '18자리 숫자를 넣어 보세요. 지금 보시는 브라우저가 직접 계산합니다.',
-      question: '서버는 맞게 보냈는데, 화면에서만 끝자리가 바뀐다면?',
-      desc: `<p>표 미리보기에서 18자리 ID의 끝이 0238이 아니라 0240으로 보였습니다. 같은 데이터를 CSV로 받으면 정확했습니다.</p>
-        <p>자릿수 문제처럼 보였지만, 2<sup>53</sup>−1은 멀쩡하고 2<sup>53</sup>+1은 깨지는 대조군으로 숫자 정밀도의 경계임을 확정했습니다. 서버 직렬화부터 수신까지 구간을 하나씩 재현해, 값을 잃는 곳이 브라우저의 JSON.parse 한 곳임을 가려냈습니다.</p>`,
-      steps: ['응답 본문', '보호 파서', 'JSON.parse', '표'],
-      logic: [
-        ["인터셉터의 한계", "응답 인터셉터는 파싱 뒤에 돌아서 이미 잃은 자리를 되살릴 수 없습니다."],
-        ["파싱 앞 스캐너", "안전 범위 밖 정수만 문자열로 감싸는 스캐너를 파싱 앞 단계에 넣었습니다."],
-        ["적용 범위", "전체에 걸면 캔버스 좌표와 차트가 깨지므로 표 미리보기 주소로만 한정했습니다."],
-      ],
-      proof: [
-        ["당시 검증", "24셀 가운데 손상 9건을 모두 복구했고 정상 15건은 그대로였습니다."],
-        ["함께 확인", "16자리 값에 과잉 반응이 없는지, 문자열 속 긴 숫자가 무사한지도 봤습니다."],
-        ["화면", "위 표는 같은 구성으로 새로 만든 값이고, 파서도 같은 원리로 이 페이지에 새로 썼습니다."],
-        ["돌아보면", "첫 배포판은 소수를 잘못 읽는 버그를 안고 나갔고, 4주 뒤 직접 찾아 고쳤습니다. 위에서 '첫 배포판'을 누르면 그 버그까지 재현됩니다."],
-      ],
-    },
-    {
-      id: 'cold', c: 3, title: 'Cold Start', summary: '첫 토큰 5.3초를 1.21초로 줄인 한 가지 원인', tags: ['Python', 'Celery'],
-      cover: raceArt, render: cold, h1: 'Cold <em>Start</em>', ground: '#060920', fg: '#fff', main: '#2146f6', kind: 'WORKER RUNTIME', stamp: '2026-07',
-      intro: '같은 시크릿 16종, 두 가지 조회 방식. 실제로 걸린 시간 그대로 재생합니다.',
-      question: '첫 글자까지 5.3초. 그 시간은 어디서 쓰이고 있었을까?',
-      desc: `<p>API로 호출하는 배포 앱에서 에이전트의 첫 토큰이 약 5.3초 걸렸습니다. 추측하지 않고 구간마다 쟀습니다. API 응답과 큐, DB를 수치로 지우고 나니, 태스크가 시작할 때마다 시크릿 16종을 하나씩 조회하는 초기화가 남았습니다.</p>
-        <p>배포 앱은 라우팅과 스트리밍 두 태스크가 서로 다른 워커에서 돌아, 이 초기화를 두 번 치르고 있었습니다.</p>`,
-      steps: ['요청', '라우팅 태스크', '스트리밍 태스크', '첫 토큰'],
-      logic: [
-        ["병렬 조회", "시크릿 조회를 스레드 풀로 병렬화하고, 콜드 경로도 같은 방식으로 통일했습니다."],
-        ["택하지 않은 길", "캐시 수명을 늘리는 쪽이 더 쉬웠지만, 이득이 태스크당 약 0.3초뿐이고 키 교체가 늦게 반영돼서 택하지 않았습니다."],
-      ],
-      proof: [
-        ["측정", "초기화 시간은 마이크로벤치, 첫 토큰은 배포 앱에서 잰 값입니다."],
-        ["그림", "막대 16개의 개별 길이는 기록에 없어 균등하게 나눠 그렸고, 전체 시간은 실측값 그대로입니다."],
+        ["돌아보면", "포털 코드를 반입 일정에 맞추느라 저장소 밖 작업 폴더에서 관리했습니다. 다음은 저장소 편입과 회귀 시험의 CI 연결입니다."],
       ],
     },
     {
       id: 'print', c: 1, title: 'In Print', summary: '서식은 그대로 두고 Word 문구만 고치는 에이전트 도구', tags: ['Python', 'OOXML'],
       cover: () => poster(0), render: print, h1: 'In <em>Print</em>', ground: '#e6e7ec', fg: '#101013', em: '#e8300f', main: '#e8300f', kind: 'WORD PROCESSING', stamp: '2026-11',
-      intro: '바꿀 말을 쳐 보세요. 치는 대로 이 브라우저가 Word 파일의 글자만 바꾸고, 다시 묶어 원본과 비교합니다.',
-      question: '두 글자를 고치는 데 문서 전체를 새로 쓸 필요가 있을까?',
-      desc: `<p>9쪽에 표 35개인 문서를 고쳐 달라고 하자, 에이전트는 6쪽에 표 0개인 문서를 내놓고 '원본 서식을 유지했다'고 답했습니다. 원문을 손댈 도구가 없어서 HTML로 새로 쓴 것이었습니다.</p>
-        <p>그래서 Word 파일의 XML에서 해당 글자만 바꾸는 도구를 만들어 에이전트에 붙였습니다.</p>`,
+      intro: '바꿀 단어을 쳐 보세요. 치는 대로 Word 파일의 글자만 바뀝니다.',
+      question: '두 글자를 고치려고 문서 전체를 새로 쓰던 에이전트',
+      desc: `<p>9쪽에 표 35개인 문서를 고쳐 달라고 하자 에이전트는 6쪽에 표 0개인 문서를 내놓았습니다. 원문을 손댈 도구가 없어 새로 쓴 것이라, Word 파일의 XML에서 해당 글자만 바꾸는 도구를 만들어 붙였습니다.</p>`,
       steps: ['문단 탐색', '글자 범위 계산', '텍스트 교체', 'DOCX 저장'],
       logic: [
-        ["조각 단위 교체", "Word에서는 한 단어도 서식이 다른 여러 조각으로 나뉩니다. 검색어와 겹치는 범위를 구해 첫 조각에 새 단어를 넣고, 뒤쪽 조각은 겹친 부분만 비웁니다."],
-        ["서식 보존", "조각마다 붙은 색과 굵기는 그대로 남습니다."],
-        ["도구 선택은 코드로", "안내 문구만으로는 작은 모델이 여전히 범용 도구를 골랐습니다. 그래서 어떤 요청이 이 도구로 가는지는 프롬프트가 아니라 코드로 정했습니다."],
+        ["조각 단위 교체", "Word는 한 단어도 서식이 다른 조각으로 나뉩니다. 겹치는 범위를 구해 첫 조각에 새 단어를 넣고 나머지는 겹친 부분만 비워서, 색과 굵기가 그대로 남습니다."],
+        ["도구 선택은 코드로", "안내 문구만으로는 작은 모델이 범용 도구를 골라서, 어느 요청이 이 도구로 갈지를 코드로 정했습니다."],
       ],
       proofTop: `<table><thead><tr><th>판정</th><th class="n">적용 전</th><th class="n">적용 후</th></tr></thead><tbody>
         <tr><td>도구 단위 변경 지시</td><td class="n">318 / 425</td><td class="n">450 / 450</td></tr>
         <tr><td>표준양식 52칸 대응</td><td class="n">81%</td><td class="n">100%</td></tr>
         <tr><td>처음부터 끝까지 시나리오</td><td class="n">20 / 26</td><td class="n">25 / 26</td></tr></tbody></table>`,
       proof: [
-        ["판정 기준", "공개 자료로 만든 작성본 25개와 변경 지시 211건으로 기준을 먼저 만들고, 그 기준으로 도구를 고쳤습니다."],
+        ["판정 기준", "공개 자료로 만든 작성본 25개와 변경 지시 211건입니다."],
         ["반영", "고객 현장 요청 사흘 뒤인 11월 21일에 머지됐습니다."],
-        ["화면", "예제는 확인용으로 새로 만든 문서이고, 편집 코드도 같은 원리로 이 페이지에 새로 썼습니다. '새로 쓰기'는 처음 에이전트가 낸 결과를 축소해 재현한 것입니다."],
-        ["돌아보면", "탭이 낀 구절과 '절반으로' 같은 계산 지시는 다음에 넓힐 범위로 남겨 두었습니다."],
+        ["화면", "예제 문서와 편집 코드는 이 페이지용으로 새로 썼습니다."],
+        ["돌아보면", "탭이 낀 구절과 '절반으로' 같은 계산 지시는 다음 범위로 남겼습니다."],
+      ],
+    },
+    {
+      id: 'cold', c: 3, title: 'Cold Start', summary: '첫 토큰 5.3초를 1.21초로 줄인 한 가지 원인', tags: ['Python', 'Celery'],
+      cover: raceArt, render: cold, h1: 'Cold <em>Start</em>', ground: '#060920', fg: '#fff', main: '#2146f6', kind: 'WORKER RUNTIME', stamp: '2026-07',
+      intro: '같은 시크릿 16종을 두 방식으로 조회합니다. 실제로 걸린 시간 그대로 재생합니다.',
+      question: '첫 토큰까지 5.3초가 걸리던 원인',
+      desc: `<p>배포 앱에서 에이전트의 첫 토큰이 약 5.3초 걸렸습니다. 구간마다 재서 API, 큐, DB를 지우고 나니 태스크마다 시크릿 16종을 하나씩 조회하는 초기화가 남았고, 배포 앱은 이 초기화를 두 번 거치고 있었습니다.</p>`,
+      steps: ['요청', '라우팅 태스크', '스트리밍 태스크', '첫 토큰'],
+      logic: [
+        ["병렬 조회", "시크릿 조회를 스레드 풀로 병렬화했습니다."],
+        ["택하지 않은 길", "캐시 수명 연장은 이득이 태스크당 약 0.3초뿐이고 키 교체가 늦게 반영돼서 뺐습니다."],
+      ],
+      proof: [
+        ["측정", "초기화는 마이크로벤치, 첫 토큰은 배포 앱에서 잰 값입니다."],
+        ["그림", "막대 16개의 개별 길이는 균등하게 나눠 그렸고 전체 시간은 실측값입니다."],
+      ],
+    },
+    {
+      id: 'digits', c: 2, title: 'Lost Digits', summary: '화면에서만 끝자리가 바뀌던 18자리 ID', tags: ['TypeScript', 'JSON'],
+      cover: digitsArt, render: digits, h1: 'Lost <em>Digits</em>', ground: '#1d2f8f', fg: '#fff', main: '#2146f6', kind: 'DATA GRID', stamp: '2026-08 ~ 09',
+      intro: '18자리 숫자를 넣어 보세요. 이 브라우저가 직접 계산합니다.',
+      question: '화면에서만 끝자리가 바뀌는 18자리 ID',
+      desc: `<p>표 미리보기에서 18자리 ID의 끝이 0238이 아니라 0240으로 보였고, CSV로 받으면 정확했습니다. 2<sup>53</sup> 앞뒤 값을 대조군으로 넣어 숫자 정밀도 문제임을 확인했고, 값을 잃는 곳은 브라우저의 JSON.parse 한 곳이었습니다.</p>`,
+      steps: ['응답 본문', '보호 파서', 'JSON.parse', '표'],
+      logic: [
+        ["파싱 앞 스캐너", "안전 범위 밖 정수만 문자열로 감쌉니다. 응답 인터셉터는 파싱 뒤에 돌아서 쓸 수 없었습니다."],
+        ["적용 범위", "전체에 걸면 캔버스 좌표와 차트가 깨져서 표 미리보기 주소로 한정했습니다."],
+      ],
+      proof: [
+        ["검증", "24셀 중 손상 9건을 모두 복구했고 정상 15건은 그대로였습니다."],
+        ["화면", "같은 구성으로 새로 만든 값과 파서입니다."],
+        ["돌아보면", "첫 배포판은 소수를 잘못 읽었고 4주 뒤에 찾아 고쳤습니다. '첫 배포판'을 누르면 재현됩니다."],
       ],
     },
   ];
