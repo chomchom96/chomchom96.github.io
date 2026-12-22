@@ -58,7 +58,7 @@
 
   /* ---------- 공통 틀 ---------- */
   function frame(w, controls) {
-    // logic과 proof는 [라벨, 문장] 목록이면 짝으로 끊어 그리고, 문자열이면 그대로 둔다
+    // logic과 proof는 [라벨, 문장] 목록이면 짝으로 끊어 그리고 문자열이면 그대로 둔다
     const pts = (x, cls) => Array.isArray(x) ? `<dl class="pts${cls ? ' ' + cls : ''}">${x.map(([k, v]) => `<div${k === '돌아보면' ? ' class="back"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : (x || '');
     const i = PF.works.indexOf(w), next = PF.works[(i + 1) % PF.works.length];
     $('#project').innerHTML = `<div class="top" style="--ground:${w.ground};--fg:${w.fg}${w.em ? `;--em:${w.em}` : ''}"><div class="wrap">
@@ -82,7 +82,7 @@
   /* ---------- 1. Carry-In ---------- */
   const OWN = { me: '직접 만든 부분', other: '다른 팀의 앱', des: '디자이너' };
   const parts = {
-    shell: ['포털 셸', '샌드박스 노드 1개', 'me', '화면 전체가 캔버스의 샌드박스 노드 하나에 들어가는 바닐라 웹 앱입니다. 기능 파트를 6개에서 47개로 늘렸고, 조립 스크립트가 문법 검사를 거쳐 한 파일로 합칩니다.'],
+    shell: ['포털 셸', '샌드박스 노드 1개', 'me', '화면 전체가 캔버스의 샌드박스 노드 하나에 들어가는 바닐라 웹 앱입니다. 기능 파트를 6개에서 47개로 늘렸고 조립 스크립트가 문법 검사를 거쳐 한 파일로 합칩니다.'],
     head: ['헤더, 로그인', '공용 셸', 'me', '모든 앱이 복사해 쓰는 공용 셸의 일부입니다. 시작할 때 사용자에 묶인 세션을 받아 와서, 앱을 옮겨 다녀도 대화가 이어집니다.'],
     menu: ['왼쪽 메뉴', '공용 셸 애드온', 'me', '다른 팀 앱을 고치지 않고 메뉴를 넣는 방법입니다. 포털이 메뉴 목록을 게시하고 셸이 읽어 그립니다. 현장 화면 31개 중 26개에 넣었습니다.'],
     admin: ['관리 화면', '8개 영역', 'me', '사용 현황, 권한, 사용자, 공지, 안내서, 피드백, 채팅 지침, 대화 내역을 다루는 화면입니다.'],
@@ -94,8 +94,8 @@
     kid: ['서식 검토', '다른 팀', 'other', '개정 문서를 원본 서식째 고치는 도구를 만들어 붙였습니다. 작업 목록의 In Print가 그 도구입니다.'],
     draft: ['초안 작성', '다른 팀', 'other', '셸 교체 안내 페이지를 따로 만들어, 담당 팀이 자기 앱에 직접 넣을 수 있게 했습니다.'],
     perm: ['권한 확인 API', '워크플로우', 'me', '앱이 열릴 때 권한을 묻는 API입니다. 부서 단위 부여와 회수 뒤 재확인까지 포털과 API에 반영했습니다.'],
-    usage: ['사용 현황 집계', '워크플로우', 'me', '앱은 한 줄 호출로 기록을 남기고, 집계는 새벽에 합쳐서 정리합니다. 10만 행을 덮어쓰다 워커가 메모리 초과로 죽는 것을 보고 하루치 원본과 새벽 집계로 나눴습니다.'],
-    addr: ['주소 설정', '데이터셋', 'me', '폐쇄망에 반입할 기회가 제한돼 있어서, 포털을 다시 게시하지 않고도 연결 주소를 바꿀 수 있게 설정을 데이터셋으로 뺐습니다.'],
+    usage: ['사용 현황 집계', '워크플로우', 'me', '앱은 한 줄 호출로 기록을 남기고 집계는 새벽에 합쳐서 정리합니다. 10만 행을 덮어쓰다 워커가 메모리 초과로 죽는 것을 보고 하루치 원본과 새벽 집계로 나눴습니다.'],
+    addr: ['주소 설정', '데이터셋', 'me', '폐쇄망에 반입할 기회가 제한돼 있어서 포털을 다시 게시하지 않고도 연결 주소를 바꿀 수 있게 설정을 데이터셋으로 뺐습니다.'],
     figma: ['Figma 시안', '디자이너', 'des', '시안은 디자이너가 만들었습니다. 구현한 화면을 편집 가능한 Figma 레이어로 재현해 돌려줘서, 시안과 실제 화면이 어긋나지 않게 했습니다.'],
   };
   // 포털 축소판에 쓰는 예시 데이터. 사람, 부서, 문서, 수치는 모두 지어낸 것이다.
@@ -322,7 +322,7 @@
 
     $('#readings').innerHTML = `<p class="lead2">현장 화면 31개 중 26개에 메뉴 삽입, 실패 0</p>
       <div class="units" style="--per:16;margin-top:16px" role="img" aria-label="31개 중 26개">${seq(31, i => `<i${i < 26 ? ' class="hot"' : ''}></i>`)}</div>
-      <p class="fine">남은 5개는 넣을 자리가 없는 화면이었고, 교체 도구가 이를 구분해 보고합니다.</p>
+      <p class="fine">남은 5개는 넣을 자리가 없는 화면이었고 교체 도구가 이를 구분해 보고합니다.</p>
       <ul class="facts" style="margin-top:22px">
         <li><b>파트 6개 → 47개</b><span>9월 30일에서 12월 5일까지. AI 코딩 에이전트와 함께 작성하고 범위와 구조, 반입 여부는 직접 결정</span></li>
         <li><b>회귀 시험 137건</b><span>브라우저 e2e 스크립트와 함께 반입 전에 돌리는 검증</span></li>
@@ -406,7 +406,7 @@
     });
     return hits;
   }
-  // 글자만 교체: 겹치는 첫 조각에 새 단어를 넣고, 뒤 조각에서는 겹친 글자만 뺀다.
+  // 글자만 교체: 겹치는 첫 조각에 새 단어를 넣고 뒤 조각에서는 겹친 글자만 뺀다.
   function swapText(xml, word, next) {
     const paras = scan(xml), hits = locate(paras, word), writes = [], fresh = [];
     paras.forEach((p, pi) => {
@@ -559,17 +559,17 @@
       const row = (name, a, b) => `<tr><td>${name}</td><td class="n">${a}</td><td class="n">${a === b ? b : `<span class="chg${lost ? ' bad' : ''}">${b}</span>`}</td></tr>`;
       box.innerHTML = `<p class="lead2">${!changed ? '원본과 같은 파일' : lost ? '글자는 맞지만 서식과 표가 사라짐' : changed === 1 ? '본문 XML 한 개만 변경' : `${changed}개 항목 변경`}</p>
         <div class="zip${animate ? ' check' : ''}" role="img" aria-label="ZIP 항목 ${rows.length}개 중 ${kept}개가 원본과 같음">${rows.map((r, k) => `<i class="${r.same ? '' : 'diff'}" style="--n:${k}" title="${esc(r.name)}"></i>`).join('')}</div>
-        <p class="fine">${changed ? `고친 문서를 이 브라우저에서 다시 압축해 ${num(size)}바이트짜리 DOCX를 만들고, 그 파일을 다시 풀어 원본과 비교했습니다. ZIP 항목 <b>${rows.length}개 중 ${kept}개</b>가 바이트 단위로 같습니다.` : '단어를 바꾸면 고친 문서를 다시 압축하고, 그 파일을 풀어 원본과 바이트 단위로 비교합니다.'}</p>
+        <p class="fine">${changed ? `고친 문서를 이 브라우저에서 다시 압축해 ${num(size)}바이트짜리 DOCX를 만들고 그 파일을 다시 풀어 원본과 비교했습니다. ZIP 항목 <b>${rows.length}개 중 ${kept}개</b>가 바이트 단위로 같습니다.` : '단어를 바꾸면 고친 문서를 다시 압축하고 그 파일을 풀어 원본과 바이트 단위로 비교합니다.'}</p>
         <table class="runs"><thead><tr><th>원본과 비교</th><th class="n">원본</th><th class="n">지금</th></tr></thead><tbody>
           ${row('표', baseInfo.tables + '개', info.tables + '개')}
           ${row('서식 있는 조각', baseInfo.styled + '개', info.styled + '개')}
           ${row('글자 서식 종류', baseInfo.kinds + '종', info.kinds + '종')}
           <tr><td>본문 XML</td><td class="n">${num(org.length)}B</td><td class="n">${num(cur.length)}B</td></tr>
         </tbody></table>
-        <p class="fine">${changed ? `본문 XML은 앞 ${num(pre)}바이트와 뒤 ${num(suf)}바이트가 원본 그대로이고, 그 사이 ${num(cur.length - pre - suf)}바이트만 다릅니다.` : '본문 XML도 원본과 같습니다.'}</p>
+        <p class="fine">${changed ? `본문 XML은 앞 ${num(pre)}바이트와 뒤 ${num(suf)}바이트가 원본 그대로이고 그 사이 ${num(cur.length - pre - suf)}바이트만 다릅니다.` : '본문 XML도 원본과 같습니다.'}</p>
         <ul class="ziplist">${rows.map(r => `<li class="${r.same ? '' : 'diff'}"><span>${esc(r.name)}</span><span>${r.same ? '같음' : '다름'}　${num(r.size)}B</span></li>`).join('')}</ul>`;
     }
-    // 고친 본문으로 DOCX를 다시 묶고, 그 파일을 풀어 원본과 항목별로 비교한다.
+    // 고친 본문으로 DOCX를 다시 묶고 그 파일을 풀어 원본과 항목별로 비교한다.
     async function save() {
       const snap = xml;
       const entries = snap === baseXml ? base : await Promise.all(base.map(async e => {
@@ -583,7 +583,7 @@
       rows = base.map(e => { const y = back.find(z => z.name === e.name); return { name: e.name, size: y ? y.data.length : 0, same: !!y && sameBytes(e.data, y.data) }; });
       return true;
     }
-    // 입력이 바뀔 때마다 원본에서 다시 계산해 바로 그린다. 기다리는 단계가 없고, 전환은 그린 뒤에 얹는다.
+    // 입력이 바뀔 때마다 원본에서 다시 계산해 바로 그린다. 기다리는 단계가 없고 전환은 그린 뒤에 얹는다.
     function update(how) {
       if (!baseXml) return;
       const word = find.value, next = put.value.replace(/[\u0000-\u001f]/g, '');
@@ -619,9 +619,9 @@
       else if (word === next) msg = '찾을 단어와 바꿀 단어가 같습니다.';
       else {
         const h = hits[0], span = h.runs.length, at = `${baseInfo.paras[h.p].where}${hits.length > 1 ? ` 등 ${hits.length}곳` : ''}`;
-        msg = !next ? `${at}에 있고, 조각 ${span}개에 ${span > 1 ? '걸쳐' : '들어'} 있습니다. 바꿀 단어를 치면 바로 바뀝니다.`
+        msg = !next ? `${at}에 있고 조각 ${span}개에 ${span > 1 ? '걸쳐' : '들어'} 있습니다. 바꿀 단어를 치면 바로 바뀝니다.`
           : mode ? `${at}의 단어를 바꾸면서 문서를 통째로 새로 썼습니다.`
-            : span > 1 ? `${at}에서 바꿨습니다. 새 단어는 첫 조각에 넣고, 걸쳐 있던 뒤 조각은 비웠습니다.` : `${at}에서 조각 안의 글자만 바꿨습니다.`;
+            : span > 1 ? `${at}에서 바꿨습니다. 새 단어는 첫 조각에 넣고 걸쳐 있던 뒤 조각은 비웠습니다.` : `${at}에서 조각 안의 글자만 바꿨습니다.`;
       }
       help.textContent = msg;
       help.classList.toggle('bad', bad);
@@ -791,7 +791,7 @@
       }).join('') + '</tr>').join('');
       $('#glead').textContent = bad ? `24셀 중 ${bad}건이 보낸 값과 다릅니다` : '24셀 모두 보낸 값과 같습니다';
       $('#grid').innerHTML = `<table><thead><tr><th>계약 ID</th><th>참조 번호</th><th>금액</th><th>메모</th></tr></thead><tbody>${body}</tbody></table>`;
-      $('#gnote').textContent = bad ? '붉은 칸이 끝자리를 잃은 값입니다. 메모 안의 긴 숫자는 문자열이라 멀쩡합니다.' : '범위 밖 정수 9개는 문자열로 지켰고, 나머지 15칸은 숫자와 문자열 그대로입니다.';
+      $('#gnote').textContent = bad ? '붉은 칸이 끝자리를 잃은 값입니다. 메모 안의 긴 숫자는 문자열이라 멀쩡합니다.' : '범위 밖 정수 9개는 문자열로 지켰고 나머지 15칸은 숫자와 문자열 그대로입니다.';
     }
     mbtn.forEach((b, k) => b.onclick = () => table(k));
     table(0);
@@ -817,7 +817,7 @@
     }
     function done() {
       paint(SEQ);
-      $('#status').textContent = '병렬은 0.395초에 끝났고, 순차는 2.08초가 걸렸습니다';
+      $('#status').textContent = '병렬은 0.395초에 끝났고 순차는 2.08초가 걸렸습니다';
       $('#play').textContent = '다시 재생';
     }
     function play() {
@@ -865,14 +865,14 @@
       cover: portalArt, render: carry, h1: 'Carry-<em>In</em>', ground: '#25243e', fg: '#fff', main: '#2146f6', kind: 'FIELD DEPLOYMENT', stamp: '2026-09 ~ 12',
       intro: '메뉴를 눌러 보세요. 권한을 바꾸면 왼쪽 메뉴가 따라 바뀝니다.',
       question: '고칠 수 없는 다른 팀 앱을 한 화면으로 묶기',
-      desc: '<p>여러 팀의 업무 앱을 한 화면에 묶은 증권사 사내 AI 포털입니다. 가운데 칸의 앱 셋은 다른 팀 것이라 고칠 수 없었고, 배포는 폐쇄망 반입뿐이었습니다.</p>',
+      desc: '<p>여러 팀의 업무 앱을 한 화면에 묶은 증권사 사내 AI 포털입니다. 가운데 칸의 앱 셋은 다른 팀 것이라 고칠 수 없었고 배포는 폐쇄망 반입뿐이었습니다.</p>',
       steps: ['공용 셸 복사', '메뉴 목록 게시', '사용 기록 한 줄', '파트 단위 반입'],
       logic: [
         ["공용 셸", "헤더, 로그인, 왼쪽 메뉴, 사용 기록을 작은 셸로 분리해 앱마다 넣었습니다."],
         ["파트 단위 번들", "한 소스에서 전체 번들, 부분 교체 번들, 독립 앱을 따로 만듭니다. 반입 기회가 적어서 교체 단위를 작게 잡았습니다."],
       ],
       proof: [
-        ["화면", "구조를 알 수 있게 축소해 새로 그렸고, 이름과 수치는 실제와 다릅니다."],
+        ["화면", "구조를 알 수 있게 축소해 새로 그렸고 이름과 수치는 실제와 다릅니다."],
         ["담당 범위", "작업 기록 기준입니다."],
         ["돌아보면", "포털 코드를 반입 일정에 맞추느라 저장소 밖 작업 폴더에서 관리했습니다. 다음은 저장소 편입과 회귀 시험의 CI 연결입니다."],
       ],
@@ -904,7 +904,7 @@
       cover: raceArt, render: cold, h1: 'Cold <em>Start</em>', ground: '#060920', fg: '#fff', main: '#2146f6', kind: 'WORKER RUNTIME', stamp: '2026-07',
       intro: '같은 시크릿 16종을 두 방식으로 조회합니다. 실제로 걸린 시간 그대로 재생합니다.',
       question: '첫 토큰까지 5.3초가 걸리던 원인',
-      desc: `<p>배포 앱에서 에이전트의 첫 토큰이 약 5.3초 걸렸습니다. 구간마다 재서 API, 큐, DB를 제외하고 나니 태스크마다 시크릿 16종을 하나씩 조회하는 초기화가 남았고, 배포 앱은 이 초기화를 두 번 거치고 있었습니다.</p>`,
+      desc: `<p>배포 앱에서 에이전트의 첫 토큰이 약 5.3초 걸렸습니다. 구간마다 재서 API, 큐, DB를 제외하고 나니 태스크마다 시크릿 16종을 하나씩 조회하는 초기화가 남았고 배포 앱은 이 초기화를 두 번 거치고 있었습니다.</p>`,
       steps: ['요청', '라우팅 태스크', '스트리밍 태스크', '첫 토큰'],
       logic: [
         ["병렬 조회", "시크릿 조회를 스레드 풀로 병렬화했습니다."],
@@ -920,7 +920,7 @@
       cover: digitsArt, render: digits, h1: 'Lost <em>Digits</em>', ground: '#1d2f8f', fg: '#fff', main: '#2146f6', kind: 'DATA GRID', stamp: '2026-08 ~ 09',
       intro: '18자리 숫자를 넣어 보세요. 이 브라우저가 직접 계산합니다.',
       question: '화면에서만 끝자리가 바뀌는 18자리 ID',
-      desc: `<p>표 미리보기에서 18자리 ID의 끝이 0238이 아니라 0240으로 보였고, CSV로 받으면 정확했습니다. 2<sup>53</sup> 앞뒤 값을 대조군으로 넣어 숫자 정밀도 문제임을 확인했고, 값을 잃는 곳은 브라우저의 JSON.parse 한 곳이었습니다.</p>`,
+      desc: `<p>표 미리보기에서 18자리 ID의 끝이 0238이 아니라 0240으로 보였고 CSV로 받으면 정확했습니다. 2<sup>53</sup> 앞뒤 값을 대조군으로 넣어 숫자 정밀도 문제임을 확인했고 값을 잃는 곳은 브라우저의 JSON.parse 한 곳이었습니다.</p>`,
       steps: ['응답 본문', '보호 파서', 'JSON.parse', '표'],
       logic: [
         ["파싱 앞 스캐너", "안전 범위 밖 정수만 문자열로 감쌉니다. 응답 인터셉터는 파싱 뒤에 돌아서 쓸 수 없었습니다."],
