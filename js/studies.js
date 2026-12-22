@@ -208,7 +208,7 @@
       docs: () => `<div class="m-docs"><div class="m-sub">첨부 2개: 업무 기준 개정 전, 개정 후</div>
         <div class="m-seg" role="group" aria-label="바로 쓰기">${DOCOUT.map(([name], k) => `<button type="button" data-doc="${k}" aria-pressed="${docOut === k}">${name}</button>`).join('')}</div>
         <div class="m-out" aria-live="polite">${docOut < 0 ? '<p class="m-empty">위에서 바로 쓰기를 누르면 개정 전후 문서를 비교한 결과가 나옵니다.</p>' : `<div class="m-result">${DOCOUT[docOut][1]}</div>`}</div></div>`,
-      other: () => `<div class="m-other"><b>다른 팀이 만든 앱입니다</b><p>남의 화면이라 여기에는 넣지 않았습니다. 이 앱 안에서 직접 만든 것은 헤더과 왼쪽 메뉴, 사용 기록을 포털과 잇는 공용 셸입니다.</p></div>`,
+      other: () => `<div class="m-other"><b>다른 팀이 만든 앱입니다</b><p>남의 화면이라 여기에는 넣지 않았습니다. 이 앱 안에서 직접 만든 것은 헤더와 왼쪽 메뉴, 사용 기록을 포털과 잇는 공용 셸입니다.</p></div>`,
       dash: () => `<div class="m-dash"><div class="m-bar"><div class="m-sub">사용 현황</div><div class="m-seg" role="group" aria-label="기간">${['7일', '30일'].map((s, k) => `<button type="button" data-days="${k}" aria-pressed="${days === k}">${s}</button>`).join('')}</div></div>
         <dl class="m-nums"><div><dt>오늘 사용자</dt><dd>52명</dd></div><div><dt>7일 활성 사용자</dt><dd>118명</dd></div><div><dt>호출 실패율</dt><dd>0.8%</dd></div><div><dt>연동 상태</dt><dd>정상</dd></div></dl>
         <div class="m-charts"><figure><figcaption>일별 활성 사용자</figcaption>${line(SERIES[days], 300, 96)}</figure>
@@ -406,7 +406,7 @@
     });
     return hits;
   }
-  // 글자만 교체: 겹치는 첫 조각에 새 단어을 넣고, 뒤 조각에서는 겹친 글자만 뺀다.
+  // 글자만 교체: 겹치는 첫 조각에 새 단어를 넣고, 뒤 조각에서는 겹친 글자만 뺀다.
   function swapText(xml, word, next) {
     const paras = scan(xml), hits = locate(paras, word), writes = [], fresh = [];
     paras.forEach((p, pi) => {
@@ -614,14 +614,14 @@
       steps(active ? 3 : -1);
       $('#status').textContent = !active ? '원본 그대로' : lost ? `${shown}　/　서식과 표를 잃었습니다` : `${shown}　/　서식과 표는 그대로`;
       let msg, bad = false;
-      if (!word) msg = '찾을 단어을 입력하세요.';
+      if (!word) msg = '찾을 단어를 입력하세요.';
       else if (!hits.length) { msg = `원본 문서에는 '${word}'${coda(word) ? '이라는' : '라는'} 말이 없습니다.`; bad = true; }
-      else if (word === next) msg = '찾을 단어과 바꿀 단어이 같습니다.';
+      else if (word === next) msg = '찾을 단어와 바꿀 단어가 같습니다.';
       else {
         const h = hits[0], span = h.runs.length, at = `${baseInfo.paras[h.p].where}${hits.length > 1 ? ` 등 ${hits.length}곳` : ''}`;
-        msg = !next ? `${at}에 있고, 조각 ${span}개에 ${span > 1 ? '걸쳐' : '들어'} 있습니다. 바꿀 단어을 치면 바로 바뀝니다.`
+        msg = !next ? `${at}에 있고, 조각 ${span}개에 ${span > 1 ? '걸쳐' : '들어'} 있습니다. 바꿀 단어를 치면 바로 바뀝니다.`
           : mode ? `${at}의 단어를 바꾸면서 문서를 통째로 새로 썼습니다.`
-            : span > 1 ? `${at}에서 바꿨습니다. 새 단어은 첫 조각에 넣고, 걸쳐 있던 뒤 조각은 비웠습니다.` : `${at}에서 조각 안의 글자만 바꿨습니다.`;
+            : span > 1 ? `${at}에서 바꿨습니다. 새 단어는 첫 조각에 넣고, 걸쳐 있던 뒤 조각은 비웠습니다.` : `${at}에서 조각 안의 글자만 바꿨습니다.`;
       }
       help.textContent = msg;
       help.classList.toggle('bad', bad);
@@ -880,7 +880,7 @@
     {
       id: 'print', c: 1, title: 'In Print', summary: '서식은 그대로 두고 Word 문구만 고치는 에이전트 도구', tags: ['Python', 'OOXML'],
       cover: () => poster(0), render: print, h1: 'In <em>Print</em>', ground: '#e6e7ec', fg: '#101013', em: '#e8300f', main: '#e8300f', kind: 'WORD PROCESSING', stamp: '2026-11',
-      intro: '바꿀 단어을 쳐 보세요. 치는 대로 Word 파일의 글자만 바뀝니다.',
+      intro: '바꿀 단어를 쳐 보세요. 치는 대로 Word 파일의 글자만 바뀝니다.',
       question: '두 글자를 고치려고 문서 전체를 새로 쓰던 에이전트',
       desc: `<p>9쪽에 표 35개인 문서를 고쳐 달라고 하자 에이전트는 6쪽에 표 0개인 문서를 내놓았습니다. 원문을 손댈 도구가 없어 새로 쓴 것이라, Word 파일의 XML에서 해당 글자만 바꾸는 도구를 만들어 붙였습니다.</p>`,
       steps: ['문단 탐색', '글자 범위 계산', '텍스트 교체', 'DOCX 저장'],
