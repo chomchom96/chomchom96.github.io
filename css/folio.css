@@ -866,3 +866,11 @@ tfoot td{border-top:1px solid var(--ink);font-weight:700}
 .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
 #growth .stages{margin-top:clamp(36px,4vw,60px)}
+
+/* 문구 개편: 본문 보충 문단, 한국어 작업 제목 */
+.aside{margin-top:22px;font-size:14.5px;line-height:1.8;color:var(--sub);max-width:46em}
+.aside b{color:var(--ink);font-weight:720;margin-right:.55em}
+.secnote{margin-top:14px;font-size:15.5px;line-height:1.8;color:var(--sub);max-width:40em}
+.launch p+p{margin-top:12px}
+.top h1 .ko{font-family:var(--sans);font-weight:740;letter-spacing:-.05em;word-break:keep-all}
+.top h1 .ko em{font-style:normal}
