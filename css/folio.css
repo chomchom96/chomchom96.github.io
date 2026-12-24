@@ -874,3 +874,7 @@ tfoot td{border-top:1px solid var(--ink);font-weight:700}
 .launch p+p{margin-top:12px}
 .top h1 .ko{font-family:var(--sans);font-weight:740;letter-spacing:-.05em;word-break:keep-all}
 .top h1 .ko em{font-style:normal}
+
+/* 2026-12-24 고지 문장을 칩으로 */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font:12.5px/1.4 var(--mono);color:var(--sub);border:1px solid var(--rule);padding:5px 10px;border-radius:999px;white-space:nowrap}
